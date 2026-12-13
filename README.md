@@ -14,7 +14,9 @@ Síðan er smíðuð úr merkingarfræðilegu HTML og CSS eftir hönnunar- og t�
 
 **Þetta er sýniútgáfa.** Engin JavaScript, enginn bakendi og ekkert `<form>`. Ekkert er sent, vistað eða sett í vefslóð.
 
-**Opinber slóð:** _bætist við þegar síðan hefur verið birt á GitHub Pages._
+**Opinber slóð:** https://nizlouzir-alt.github.io/aftur-heim/
+
+**Git-geymsla:** https://github.com/nizlouzir-alt/aftur-heim
 
 ## Kröfur verkefnisins og hvar þær eru uppfylltar
 
@@ -144,5 +146,4 @@ Skráðu vafra, skjábreidd, niðurstöðu og frávik við hverja prófun.
 - Velja samskiptaleið (bls. 9).
 - Staðfesta efni síðufótar: Leiðbeiningar (`assets/docs/leidbeiningar.pdf`), Um okkur, Persónuvernd.
 - Íhuga að vista Roboto sjálf (WOFF2 í `assets/fonts/`) svo gestir sendi ekki beiðni til Google.
-- Bæta opinberri slóð efst í þessa skrá eftir birtingu.
 - Ákveða hvort lítil JavaScript-viðbót eigi að velja tegund tilkynningar út frá inngangshnappi.
