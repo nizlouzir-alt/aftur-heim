@@ -767,7 +767,7 @@ main > section + section {
   font-weight: 700;
 }
 
-/* Atriðin fjögur í síðufæti */
+/* Atriðin þrjú í síðufæti */
 .footer-links {
   flex: 1 1 20rem;
   display: grid;

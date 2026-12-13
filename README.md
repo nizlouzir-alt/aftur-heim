@@ -75,7 +75,7 @@ síðan **Develop → Enter Responsive Design Mode** (⌥⌘R) og veldu breidd.
 - **Hjálpartextar** undir reitum fyrir staðsetningu, dagsetningu, símanúmer og lýsingu (bls. 8).
 - **Óvirkir hnappar** („Bæta við ljósmyndum“, „Senda tilkynningu“) eru daufari en á myndinni og með sýnilegri skýringu.
 - **Horn á reitum** eru 8 px samkvæmt bls. 5, en virðast ávalari á myndinni.
-- **Síðufótur:** atriðin fjögur eru venjulegur texti, ekki tenglar, því efnið er ekki tilbúið. Leiðbeiningarnar tengjast ekki hönnunarskjalinu. Netfangið `afturheim@example.com` er sýninetfang.
+- **Síðufótur:** atriðin þrjú (Leiðbeiningar, Um okkur, Persónuvernd) eru venjulegur texti, ekki tenglar, því efnið er ekki tilbúið. Leiðbeiningarnar tengjast ekki hönnunarskjalinu. Netfangið `afturheim@example.com` er sýninetfang.
 - **Inngangshnappar** fara báðir að vali á tegund tilkynningar. Án JavaScript velja þeir ekki „Týnt“ eða „Fundið“ sjálfkrafa (bls. 8).
 - **Letur:** Roboto er sótt frá Google Fonts með `display=swap`. Vafri gesta sendir því beiðni til Google. Án nettengingar er `system-ui` notað (San Francisco á Mac).
 - **Viðbótarlitir** (`--ink-soft`, `--primary-hover`, `--primary-active`) eru dekkri tónar úr sama kerfi. Litaskil voru reiknuð (sjá prófanir).
@@ -142,7 +142,7 @@ Skráðu vafra, skjábreidd, niðurstöðu og frávik við hverja prófun.
 ## Opin atriði fyrir næstu útgáfu
 
 - Velja samskiptaleið (bls. 9).
-- Staðfesta efni síðufótar: Leiðbeiningar (`assets/docs/leidbeiningar.pdf`), Um okkur, Hafa samband, Persónuvernd.
+- Staðfesta efni síðufótar: Leiðbeiningar (`assets/docs/leidbeiningar.pdf`), Um okkur, Persónuvernd.
 - Íhuga að vista Roboto sjálf (WOFF2 í `assets/fonts/`) svo gestir sendi ekki beiðni til Google.
 - Bæta opinberri slóð efst í þessa skrá eftir birtingu.
 - Ákveða hvort lítil JavaScript-viðbót eigi að velja tegund tilkynningar út frá inngangshnappi.
