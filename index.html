@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <!-- Aftur heim – v0.5. „bls.“ í athugasemdum vísar í hönnunar- og
+       tæknilýsingu v0.5, sem fylgir ekki þessari geymslu. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aftur heim – leit að týndum og fundnum gæludýrum</title>
+  <meta name="description" content="Aftur heim hjálpar fólki að leita að týndum gæludýrum, bera kennsl á fundin dýr og sjá hvaða dýr eru komin heim. Sýniútgáfa v0.5.">
+  <!-- Roboto frá Google Fonts (þyngdir 400–700). display=swap: kerfisletur
+       birtist strax og Roboto tekur við þegar það hefur hlaðist.
+       Án nettengingar er system-ui notað í staðinn. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Táknasafn: hvert tákn er skilgreint einu sinni og notað með <use>.
+       Táknin eru skraut og falin fyrir skjálesurum (aria-hidden). -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="16.5" rx="5" ry="4.2"/>
+      <ellipse cx="5.2" cy="10.5" rx="2.1" ry="2.6"/>
+      <ellipse cx="9.3" cy="6.2" rx="2.1" ry="2.7"/>
+      <ellipse cx="14.7" cy="6.2" rx="2.1" ry="2.7"/>
+      <ellipse cx="18.8" cy="10.5" rx="2.1" ry="2.6"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+      <circle cx="12" cy="10" r="2.3"/>
+    </symbol>
+    <symbol id="i-people" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+      <circle cx="17" cy="9" r="2.5"/><path d="M16.5 13.6c2.7.2 4.5 2.2 4.5 5.4"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5z"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M12 4c4.7 0 8.5 3.2 8.5 7.3s-3.8 7.2-8.5 7.2c-1.1 0-2.2-.2-3.2-.5L4 20l1.3-4.1c-1.1-1.3-1.8-2.9-1.8-4.6C3.5 7.2 7.3 4 12 4z"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-10 9"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  </svg>
+
+  <!-- Sleppitengill: fyrsti tengill síðunnar fer beint í efnið (bls. 7) -->
+  <a class="skip-link" href="#efni">Fara beint í efni</a>
+
+  <!-- ===================== HAUS ===================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- Heiti vefsins. Ekki tengill, því ekki er til forsíða sem vísa má á. -->
+      <p class="brand">
+        <svg class="icon icon--filled" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
+        Aftur heim
+      </p>
+
+      <nav class="site-nav" aria-label="Aðalvalmynd">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#tynd">Týnd</a></li>
+          <li><a class="site-nav__link" href="#fundin">Fundin</a></li>
+          <li><a class="site-nav__link button button--filled" href="#tilkynna">Tilkynna</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MEGINEFNI: fimm svæði ===================== -->
+  <main id="efni" tabindex="-1">
+
+    <!-- 01 Inngangur -->
+    <section class="container hero" aria-labelledby="inngangur-titill">
+      <div class="hero__text">
+        <h1 id="inngangur-titill">Hjálpum þeim að komast heim.</h1>
+        <p class="hero__lead">Tilkynntu týnt eða fundið gæludýr og fáðu samfélagið í lið með þér.</p>
+
+        <!-- Báðir tenglar fara að vali á tegund tilkynningar (bls. 8).
+             Notandinn velur sjálfur „Týnt“ eða „Fundið“ þar. -->
+        <div class="hero__actions">
+          <a class="button button--filled" href="#tilkynna">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+            Tilkynna týnt gæludýr
+          </a>
+          <a class="button button--outline" href="#tilkynna">Ég hef fundið gæludýr</a>
+        </div>
+      </div>
+
+      <!-- Kynningarmynd er eingöngu skraut: alt="" (bls. 7).
+           Hlaðin strax því hún er efst á síðunni. -->
+      <div class="hero__media">
+        <img src="assets/images/inngangur-640.jpg"
+             srcset="assets/images/inngangur-640.jpg 640w, assets/images/inngangur-1024.jpg 1024w"
+             sizes="(min-width: 1024px) 50vw, (min-width: 768px) 640px, 100vw"
+             alt="" width="640" height="491" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- 02 Enn er leitað að þeim -->
+    <section class="container" id="tynd" tabindex="-1" aria-labelledby="tynd-titill">
+      <div class="section-head">
+        <h2 id="tynd-titill">Enn er leitað að þeim</h2>
+        <p class="lead">Getur þú hjálpað þeim að komast heim?</p>
+      </div>
+
+      <ul class="card-grid">
+        <li>
+          <article class="pet-card" aria-labelledby="loki-titill">
+            <img class="pet-card__image" src="assets/images/loki-640.jpg"
+                 srcset="assets/images/loki-640.jpg 640w, assets/images/loki-1024.jpg 1024w"
+                 sizes="(min-width: 768px) 50vw, 100vw"
+                 alt="Loki, svartur og hvítur hundur með hvíta blesu, liggur í grasi."
+                 width="640" height="426" loading="lazy">
+            <div class="pet-card__heading">
+              <h3 id="loki-titill">Loki</h3>
+              <p class="status status--search"><span class="visually-hidden">Staða: </span>Í leit</p>
+            </div>
+            <ul class="info-list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Grafarvogur · Týndist 8. des.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg>
+                <span>12 í virkri leit</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg>
+                <span>Eigandi: Anna</span>
+              </li>
+            </ul>
+            <!-- Opnanleg skýring í stað raunverulegra samskipta (bls. 8) -->
+            <details class="contact pet-card__action">
+              <summary class="button button--filled">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+                Hafa samband<span class="visually-hidden"> við eiganda Loka</span>
+                <svg class="icon contact__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="contact__note">Hér gætir þú komið upplýsingum til eiganda Loka. Samskipti eru lokuð í þessari sýniútgáfu.</p>
+            </details>
+          </article>
+        </li>
+
+        <li>
+          <article class="pet-card" aria-labelledby="mia-titill">
+            <img class="pet-card__image" src="assets/images/mia-640.jpg"
+                 srcset="assets/images/mia-640.jpg 640w, assets/images/mia-1024.jpg 1024w"
+                 sizes="(min-width: 768px) 50vw, 100vw"
+                 alt="Mía, þrílit kisa með græn augu og hvíta blesu."
+                 width="640" height="359" loading="lazy">
+            <div class="pet-card__heading">
+              <h3 id="mia-titill">Mía</h3>
+              <p class="status status--search"><span class="visually-hidden">Staða: </span>Í leit</p>
+            </div>
+            <ul class="info-list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Vesturbær · Týndist 9. des.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg>
+                <span>8 í virkri leit</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg>
+                <span>Eigandi: Sara</span>
+              </li>
+            </ul>
+            <details class="contact pet-card__action">
+              <summary class="button button--filled">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+                Hafa samband<span class="visually-hidden"> við eiganda Míu</span>
+                <svg class="icon contact__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="contact__note">Hér gætir þú komið upplýsingum til eiganda Míu. Samskipti eru lokuð í þessari sýniútgáfu.</p>
+            </details>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 Þekkir þú þau? Fundin dýr sem vantar eiganda -->
+    <section class="container" id="fundin" tabindex="-1" aria-labelledby="fundin-titill">
+      <div class="section-head">
+        <h2 id="fundin-titill">Þekkir þú þau?</h2>
+        <p class="lead">Þessi gæludýr hafa fundist og eigenda er leitað.</p>
+      </div>
+
+      <ul class="card-grid">
+        <li>
+          <article class="pet-card" aria-labelledby="kottur-titill">
+            <img class="pet-card__image pet-card__image--high" src="assets/images/othekktur-kottur-640.jpg"
+                 srcset="assets/images/othekktur-kottur-640.jpg 640w, assets/images/othekktur-kottur-1024.jpg 1024w"
+                 sizes="(min-width: 768px) 50vw, 100vw"
+                 alt="Óþekktur rauðgulur og hvítur köttur með hvítt andlit og hvíta bringu."
+                 width="640" height="425" loading="lazy">
+            <div class="pet-card__heading pet-card__heading--stacked">
+              <h3 id="kottur-titill">Óþekktur köttur</h3>
+              <p class="status status--search">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                <span class="visually-hidden">Staða: </span>Eiganda leitað
+              </p>
+            </div>
+            <ul class="info-list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span><span class="visually-hidden">Fannst: </span>Árbær · 10. des.</span>
+              </li>
+              <li>
+                <!-- Loppufar í stað persónutákns fyrir sérkenni (bls. 3) -->
+                <svg class="icon icon--filled" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
+                <span><span class="visually-hidden">Sérkenni: </span>Hvítt andlit og hvít bringa.</span>
+              </li>
+            </ul>
+            <!-- Aðeins ein aðgerð: endurtekinn „Hafa samband“ tengill er felldur niður -->
+            <details class="contact pet-card__action">
+              <summary class="button button--filled">
+                Ég þekki þetta dýr<span class="visually-hidden">: óþekktur köttur í Árbæ</span>
+                <svg class="icon contact__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="contact__note">Hér gætir þú komið upplýsingum til þess sem fann dýrið. Samskipti eru lokuð í þessari sýniútgáfu.</p>
+            </details>
+          </article>
+        </li>
+
+        <li>
+          <article class="pet-card" aria-labelledby="hundur-titill">
+            <img class="pet-card__image pet-card__image--high" src="assets/images/othekktur-hundur-640.jpg"
+                 srcset="assets/images/othekktur-hundur-640.jpg 640w, assets/images/othekktur-hundur-1024.jpg 1024w"
+                 sizes="(min-width: 768px) 50vw, 100vw"
+                 alt="Óþekktur hvítur hundur með upprétt eyru og bláa ól."
+                 width="640" height="427" loading="lazy">
+            <div class="pet-card__heading pet-card__heading--stacked">
+              <h3 id="hundur-titill">Óþekktur hundur</h3>
+              <p class="status status--search">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                <span class="visually-hidden">Staða: </span>Eiganda leitað
+              </p>
+            </div>
+            <ul class="info-list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span><span class="visually-hidden">Fannst: </span>Hlíðarnar · 11. des.</span>
+              </li>
+              <li>
+                <svg class="icon icon--filled" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
+                <span><span class="visually-hidden">Sérkenni: </span>Blá ól.</span>
+              </li>
+            </ul>
+            <details class="contact pet-card__action">
+              <summary class="button button--filled">
+                Ég þekki þetta dýr<span class="visually-hidden">: óþekktur hundur í Hlíðunum</span>
+                <svg class="icon contact__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+              </summary>
+              <p class="contact__note">Hér gætir þú komið upplýsingum til þess sem fann dýrið. Samskipti eru lokuð í þessari sýniútgáfu.</p>
+            </details>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 04 Komin heim: lokið mál, engin aðgerð fyrir Max -->
+    <section class="container" id="heim" tabindex="-1" aria-labelledby="heim-titill">
+      <div class="section-head">
+        <h2 id="heim-titill">Komin heim</h2>
+      </div>
+
+      <article class="pet-card pet-card--home" aria-labelledby="max-titill">
+        <div class="pet-card__media">
+          <img class="pet-card__image" src="assets/images/max-400.jpg"
+               srcset="assets/images/max-400.jpg 400w, assets/images/max-800.jpg 800w"
+               sizes="212px"
+               alt="Max, svartur labrador á sandströnd."
+               width="400" height="266" loading="lazy">
+        </div>
+        <div class="pet-card__body">
+          <h3 id="max-titill">Max</h3>
+          <ul class="info-list">
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+              <span>Kópavogur · 7. desember</span>
+            </li>
+          </ul>
+          <!-- Grænt hak og texti koma í stað samskiptahnapps -->
+          <p class="status status--home">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+            <span class="visually-hidden">Staða: </span>Kominn heim
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05 Sendu inn tilkynningu. Sýnidæmi samkvæmt bls. 8:
+         ekkert <form>, engin innsending, vistun eða gögn í vefslóð. -->
+    <section class="container" id="tilkynna" tabindex="-1" aria-labelledby="tilkynna-titill">
+      <div class="section-head">
+        <h2 id="tilkynna-titill">Sendu inn tilkynningu</h2>
+      </div>
+
+      <div class="report">
+        <!-- Skýringin sem bls. 4 biður um fyrir ofan reitina -->
+        <p class="notice">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+          <span>Þetta er sýnidæmi. Notaðu tilbúnar upplýsingar. Ekkert verður sent eða vistað á vefnum.</span>
+        </p>
+
+        <!-- Tegund tilkynningar: tveir radio-reitir með sama name -->
+        <fieldset class="choice">
+          <legend class="visually-hidden">Tegund tilkynningar</legend>
+          <div class="choice__group">
+            <div class="choice__option">
+              <input type="radio" id="type-lost" name="report-type" value="lost" checked>
+              <label for="type-lost">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                Týnt gæludýr
+              </label>
+            </div>
+            <div class="choice__option">
+              <input type="radio" id="type-found" name="report-type" value="found">
+              <label for="type-found">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                Fundið gæludýr
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="visually-hidden">Upplýsingar um dýrið og tilkynnanda</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="pet-name">Nafn gæludýrs</label>
+              <input type="text" id="pet-name" name="pet-name" autocomplete="off" aria-describedby="pet-name-hint">
+              <p class="field__hint" id="pet-name-hint">Má vera autt, til dæmis ef dýrið er óþekkt.</p>
+            </div>
+
+            <div class="field">
+              <label for="species">Tegund</label>
+              <select id="species" name="species">
+                <option value="" selected>Veldu tegund</option>
+                <option value="dog">Hundur</option>
+                <option value="cat">Köttur</option>
+                <option value="other">Annað gæludýr</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="area">Staðsetning</label>
+              <input type="text" id="area" name="area" autocomplete="off" aria-describedby="area-hint">
+              <p class="field__hint" id="area-hint">Hverfi eða svæði þar sem dýrið fannst eða sást síðast. Ekki nákvæmt heimilisfang.</p>
+            </div>
+
+            <div class="field">
+              <label for="event-date">Dagsetning</label>
+              <input type="date" id="event-date" name="event-date" aria-describedby="event-date-hint">
+              <p class="field__hint" id="event-date-hint">Dagurinn sem dýrið týndist eða fannst.</p>
+            </div>
+
+            <div class="field">
+              <label for="reporter">Nafn tilkynnanda</label>
+              <input type="text" id="reporter" name="reporter" autocomplete="off" aria-describedby="reporter-hint">
+              <p class="field__hint" id="reporter-hint">Notaðu tilbúið nafn í sýniútgáfunni.</p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Símanúmer</label>
+              <input type="tel" id="phone" name="phone" autocomplete="off" aria-describedby="phone-hint">
+              <p class="field__hint" id="phone-hint">Notaðu tilbúið númer, ekki raunverulegt símanúmer.</p>
+            </div>
+
+            <div class="field field--wide">
+              <label for="description">Lýsing og sérkenni</label>
+              <textarea id="description" name="description" rows="4" aria-describedby="description-hint"></textarea>
+              <p class="field__hint" id="description-hint">Lýstu lit, feldi og ól ef dýrið er með hana.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Óvirkir hnappar með sýnilegri skýringu (bls. 8).
+             type="button" svo þeir geti aldrei sent neitt. -->
+        <div class="report__actions">
+          <button type="button" class="button button--outline" disabled aria-describedby="actions-note">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>
+            Bæta við ljósmyndum
+          </button>
+          <button type="button" class="button button--filled" disabled aria-describedby="actions-note">
+            Senda tilkynningu
+          </button>
+        </div>
+        <p class="report__actions-note" id="actions-note">Hnapparnir eru óvirkir í sýniútgáfunni. Ekki er hægt að bæta við myndum eða senda tilkynningu.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 06 SÍÐUFÓTUR ===================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <svg class="icon icon--filled" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
+        <div>
+          <p class="footer-brand__name">Aftur heim.</p>
+          <p>Samfélag sem hjálpast að.</p>
+        </div>
+      </div>
+
+      <!-- Efnið er ekki tilbúið. Því eru þetta ekki tenglar (engir dauðir tenglar)
+           og leiðbeiningarnar tengjast ekki hönnunarskjalinu. -->
+      <div class="footer-links">
+        <ul class="footer-links__list">
+          <li>Leiðbeiningar (PDF)</li>
+          <li>Um okkur</li>
+          <li>Hafa samband</li>
+          <li>Persónuvernd</li>
+        </ul>
+      </div>
+
+      <!-- Tengiliðaupplýsingar. example.com er lén sem er frátekið fyrir
+           sýnidæmi, svo póstur á þetta netfang nær aldrei til neins. -->
+      <address class="footer-contact">
+        Netfang: <a href="mailto:afturheim@example.com">afturheim@example.com</a>
+      </address>
+    </div>
+  </footer>
+
+</body>
+</html>

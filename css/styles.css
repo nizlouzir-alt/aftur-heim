@@ -1,0 +1,934 @@
+/* =========================================================
+   Aftur heim – v0.5
+   „bls.“ í athugasemdum vísar í hönnunar- og tæknilýsingu v0.5
+   (fylgir ekki þessari geymslu).
+   Stílsnið í þessari röð:
+   1. Breytur (:root)   2. Grunnstílar   3. Skipulag
+   4. Íhlutir           5. Ástand        6. Skjábreiddir
+   ========================================================= */
+
+
+/* ---------- 1. Breytur ----------------------------------
+   Öll gildi koma héðan. Ef breyta á lit eða bili er það
+   gert á einum stað. Litir og bil eru úr bls. 5–6. */
+:root {
+  /* Litir (bls. 5) */
+  --canvas: #FAFAF5;        /* bakgrunnur síðu */
+  --surface: #EDF2E9;       /* ljósgræn kort */
+  --ink: #29332D;           /* meginlitur texta, 12,49:1 á canvas */
+  --ink-soft: #4D5A51;      /* aukatexti, 6,38:1 á surface (viðbót) */
+  --outline: #58685D;       /* útlínur reita og hnappa, 5,2:1 */
+  --primary: #285B40;       /* dökkgrænn: aðgerðir */
+  --primary-hover: #1E4730; /* dekkra við hover (viðbót) */
+  --primary-active: #163624;/* enn dekkra við active (viðbót) */
+  --on-primary: #FFFFFF;
+  --search: #FFDDC6;        /* hlýr tónn: opin leit */
+  --search-ink: #893211;
+  --home: #DCEED3;          /* ljósgrænn: lokið mál */
+  --home-ink: #204C27;
+  --accent-paw: #B85A2A;    /* skrautlitur á loppu í haus */
+  --focus: var(--primary);  /* fókus á ljósum flötum */
+  --focus-on-dark: var(--home); /* fókus á dökkum flötum */
+
+  /* Bil: --space-1 til --space-10 (bls. 5) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+
+  /* Horn (bls. 5) */
+  --radius-card: 24px;
+  --radius-image: 16px;
+  --radius-field: 8px;
+  --radius-pill: 999px;
+
+  /* Letur: Roboto frá Google Fonts, system-ui til vara (bls. 5) */
+  --font: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Skipulag í síma (undir 768 px, bls. 6).
+     Breytt neðst í kafla 6 fyrir breiðari skjái. */
+  --content-max: 1200px;
+  --gutter: var(--space-5);       /* 20 px hliðarbil */
+  --card-pad: var(--space-5);     /* 20 px innan korta */
+  --section-gap: var(--space-9);  /* 64 px milli hluta */
+  --grid-gap: var(--space-6);     /* 24 px milli korta */
+
+  /* Leturstærðir sem rem (16 px grunnur) */
+  --h1-size: 2.5rem;   --h1-line: 3rem;      /* 40/48 */
+  --h2-size: 2rem;     --h2-line: 2.5rem;    /* 32/40 */
+  --h3-size: 1.375rem; --h3-line: 1.75rem;   /* 22/28 */
+  --body-size: 1rem;   --body-line: 1.5rem;  /* 16/24 */
+  --small-size: 0.875rem; --small-line: 1.25rem; /* 14/20 */
+}
+
+
+/* ---------- 2. Grunnstílar ------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Kemur í veg fyrir að iPhone stækki letur sjálfkrafa þegar síminn snýr á hlið */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Mjúk skrunun að innri tenglum, nema notandi hafi beðið um minni hreyfingu */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Grunnur síðunnar: bakgrunnur, textalitur og letur */
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  font-weight: 400;
+}
+
+/* Fyrirsagnir: feitletraðar og án sjálfgefins bils */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  /* Langir íslenskir titlar mega brotna fallega */
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Stærð hverrar fyrirsagnar kemur úr breytum og stækkar á breiðum skjá */
+h1 { font-size: var(--h1-size); line-height: var(--h1-line); letter-spacing: -0.02em; }
+h2 { font-size: var(--h2-size); line-height: var(--h2-line); letter-spacing: -0.01em; }
+h3 { font-size: var(--h3-size); line-height: var(--h3-line); }
+
+/* Fjarlægja sjálfgefið bil vafrans; bilið kemur úr skipulaginu (gap) */
+p,
+ul {
+  margin: 0;
+}
+
+/* Myndir og tákn fara aldrei út fyrir ílátið sitt */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Mynd heldur hlutföllum sínum þegar breiddin minnkar */
+img {
+  height: auto;
+}
+
+/* Tenglar: undirstrikaðir við hover (bls. 6) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Sýnilegur fókus: 3 px lína með 3 px bili (bls. 6) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Markstaðir innri tengla fá tabindex="-1" svo næsta Tab
+   haldi áfram þaðan. Þeir eru ekki gagnvirkir og fá því
+   enga fókuslínu. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Falið sjónrænt en lesið af skjálesara */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tákn fylgja leturstærð og lit textans */
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fyllt tákn (t.d. loppan) í stað útlínutákns */
+.icon--filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+
+/* ---------- 3. Skipulag --------------------------------- */
+
+/* Sami efnisrammi í öllum sex hlutum (bls. 6).
+   Breidd = tiltækt rými mínus hliðarbil, að hámarki 1200 px.
+   Við 1440 px verða hliðarbilin sjálfkrafa (1440-1200)/2 = 120 px. */
+.container {
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Sleppitengill: sést aðeins þegar hann fær fókus */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+/* Sleppitengillinn rennur inn þegar hann fær fókus með Tab */
+.skip-link:focus {
+  transform: none;
+}
+
+/* Haus */
+.site-header {
+  padding-block: var(--space-4);
+}
+
+/* Heiti vinstra megin, leiðarkerfi hægra megin */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;           /* leiðarkerfi má brotna í tvær línur */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+/* Lógó: loppa og heiti vefsins */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.brand .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--accent-paw);
+}
+
+/* Leiðarkerfið fyllir línuna sína. Í síma raðast það vinstra
+   megin undir heitinu, á breiðari skjá hægra megin. */
+.site-nav {
+  flex: 1 0 auto;
+}
+
+/* Tenglar leiðarkerfis í röð, án punkta */
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Hver tengill er minnst 48 px hár svo auðvelt sé að smella eða snerta */
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Meginhlutar: jafnt bil á milli (64/80/96 px) */
+main > section + section {
+  margin-top: var(--section-gap);
+}
+
+/* Fyrirsögn og inngangstexti hvers hluta, vinstrijöfnuð */
+.section-head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
+}
+
+/* Undirfyrirsögn undir h2 */
+.lead {
+  /* Sami litur og meginmál (12,49:1) og stærra letur svo
+     undirfyrirsögnin sjáist vel undir h2 */
+  color: var(--ink);
+  font-size: 1.125rem;   /* 18 px í síma */
+  line-height: 1.75rem;
+}
+
+/* Inngangur. Texti og aðgerðir koma á undan mynd í HTML
+   svo báðar leiðir sjáist fyrst í síma. */
+.hero {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  padding-top: var(--space-6);
+}
+
+/* Fyrirsögn, texti og hnappar í inngangi með jöfnu bili */
+.hero__text {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Inngangstexti með hámarksbreidd svo línur verði ekki of langar */
+.hero__lead {
+  max-width: 28ch;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* Hnapparnir tveir í inngangi, hvor undir öðrum */
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 25rem;
+  margin-top: var(--space-2);
+}
+
+/* Inngangsmyndin fyllir dálkinn sinn */
+.hero__media img {
+  width: 100%;
+}
+
+/* Kortaröð: einn dálkur í síma, tveir frá 768 px.
+   CSS Grid fyrir kort (bls. 7). */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+  padding: 0;
+  list-style: none;
+}
+
+/* Kort í sömu röð verða jafnhá svo hnapparnir raðist neðst */
+.card-grid > li {
+  display: flex;
+}
+
+.card-grid > li > .pet-card {
+  flex: 1;
+}
+
+
+/* ---------- 4. Íhlutir ---------------------------------- */
+
+/* .button: tengill fyrir leið, button fyrir aðgerð (bls. 6).
+   Flexbox fyrir innihald hnappa. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 48px;          /* lágmarkshæð, má hækka með texta */
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Aðalaðgerð: dökkgrænn fylltur hnappur */
+.button--filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Aukaaðgerð: hnappur með útlínu */
+.button--outline {
+  border-color: var(--outline);
+  background: transparent;
+  color: var(--primary);
+}
+
+/* Í hausnum er „Tilkynna“ fylltur hnappur */
+.site-nav__link.button--filled {
+  padding-inline: var(--space-5);
+}
+
+/* .pet-card: article með eigin h3 (bls. 6).
+   Lesröð: mynd, nafn, staða, upplýsingar, aðgerð. */
+.pet-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  /* Engin föst hæð: kortið vex með texta */
+}
+
+/* Mynd á korti: hlutfallið 2:1 og ávöl horn */
+.pet-card__image {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;       /* prófa að sérkenni skerðist ekki */
+  border-radius: var(--radius-image);
+  background: var(--home);  /* sést aðeins ef mynd hleðst ekki */
+}
+
+/* Ljósmyndir þar sem höfuðið er ofarlega: skera minna ofan af
+   svo eyrun haldist inni (prófað með object-fit: cover) */
+.pet-card__image--high {
+  object-position: center 25%;
+}
+
+/* Inngangsmynd: ljósmynd með sömu hornum og kortin */
+.hero__media img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Nafn og staða hlið við hlið; brotnar í nýja línu ef þarf */
+.pet-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Fundin dýr: staða fyrir neðan nafn eins og á mynd 2 */
+.pet-card__heading--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Upplýsingalisti á korti: tákn og texti í hverri línu */
+.info-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.info-list .icon {
+  color: var(--ink-soft);
+}
+
+/* Aðgerð neðst: sjálfvirkt bil ýtir henni niður (bls. 6) */
+.pet-card__action {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* .status: texti, ekki hnappur, og því ekki í Tab-röð */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+/* Minna tákn inni í stöðumerki */
+.status .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2.25;
+}
+
+/* Hlýr litur: leit er enn í gangi */
+.status--search {
+  background: var(--search);
+  color: var(--search-ink);
+}
+
+/* Grænn litur: dýrið er komið heim */
+.status--home {
+  background: var(--home);
+  color: var(--home-ink);
+}
+
+/* Opnanleg samskiptaskýring með details/summary (bls. 8).
+   summary lítur út eins og fylltur hnappur. */
+.contact summary {
+  list-style: none;          /* fela sjálfgefna þríhyrninginn */
+  width: 100%;
+  padding-inline: var(--space-4);
+}
+
+/* Fela þríhyrninginn líka í Safari */
+.contact summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Lítil ör sýnir að hægt er að opna og loka */
+.contact__chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.15s ease;
+}
+
+/* Örin snýst þegar skýringin er opin */
+.contact[open] .contact__chevron {
+  transform: rotate(180deg);
+}
+
+/* Engin hreyfing ef notandi hefur beðið um minni hreyfingu */
+@media (prefers-reduced-motion: reduce) {
+  .contact__chevron {
+    transition: none;
+  }
+}
+
+/* Skýringin sem birtist þegar hnappurinn er opnaður */
+.contact__note {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-image);
+  background: var(--canvas);
+}
+
+/* Komin heim: minna, lárétt kort fyrir Max.
+   flex-wrap raðar því lóðrétt á þröngum skjá án sérstakrar reglu. */
+.pet-card--home {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-7);
+}
+
+/* Mynd Max: að hámarki 13,25 rem breið */
+.pet-card--home .pet-card__media {
+  flex: 0 1 13.25rem;
+}
+
+/* Mynd Max í hlutfallinu 4:3 */
+.pet-card--home .pet-card__image {
+  aspect-ratio: 4 / 3;
+}
+
+/* Texti Max við hlið myndarinnar */
+.pet-card--home .pet-card__body {
+  display: grid;
+  flex: 1 1 14rem;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+/* Tilkynningarform (bls. 8). Ekkert form-element:
+   reitirnir geta ekki sent gögn. */
+.report {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+/* Skýring efst í forminu: „Þetta er sýnidæmi…“ */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-image);
+  background: var(--canvas);
+  border: 1px solid var(--outline);
+}
+
+.notice .icon {
+  color: var(--primary);
+}
+
+/* Fjarlægja sjálfgefinn ramma og bil á fieldset */
+.report fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Tvískipt val: tveir radio-reitir sem líta út eins og hnappar */
+.choice__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--outline);
+  /* 24 px horn = full pilla við 50 px hæð, en ávalur kassi
+     ef valkostirnir raðast hvor undir annan á þröngum skjá */
+  border-radius: var(--radius-card);
+  background: var(--canvas);
+}
+
+/* Hver valkostur geymir falinn reit og sýnilegan merkimiða */
+.choice__option {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+}
+
+/* Raunverulegi reiturinn er ósýnilegur en virkur:
+   lyklaborð, örvar og skjálesari virka eðlilega. */
+.choice__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Merkimiðinn er það sem notandinn sér og smellir á */
+.choice__option label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-7);
+  border-radius: var(--radius-card);
+  font-weight: 600;
+}
+
+/* Hakið við valinn kost */
+.choice__option .icon {
+  display: none;             /* hak sést aðeins við valið */
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2.25;
+}
+
+/* Valinn kostur: dökkgrænn bakgrunnur og hak */
+.choice__option input:checked + label {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.choice__option input:checked + label .icon {
+  display: block;
+}
+
+/* Reitir: einn dálkur í síma, tveir frá 768 px */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5) var(--grid-gap);
+}
+
+/* Hver reitur: merkimiði, reitur og hjálpartexti */
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.field label {
+  padding-inline: var(--space-1);
+  font-weight: 500;
+}
+
+/* Hjálpartexti undir reit, minna letur */
+.field__hint {
+  padding-inline: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--small-size);
+  line-height: var(--small-line);
+}
+
+/* Útlit allra reita: minnst 48 px hæð, útlína og 8 px horn */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-field);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Lýsingarreiturinn er hærri og má stækka niður á við */
+.field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+/* Eigin ör á fellilista svo hann líti eins út í öllum vöfrum */
+.field select {
+  appearance: none;
+  padding-right: var(--space-9);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2329332D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 1.25rem;
+}
+
+/* Lýsingarreiturinn nær yfir báða dálka */
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+/* Aðgerðir neðst í formi */
+.report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Skýring við óvirku hnappana */
+.report__actions-note {
+  color: var(--ink-soft);
+  font-size: var(--small-size);
+  line-height: var(--small-line);
+}
+
+/* Síðufótur á dökkgrænum fleti */
+.site-footer {
+  margin-top: var(--section-gap);
+  padding-block: var(--space-8);
+  background: var(--primary);
+  color: var(--on-primary);
+  --focus: var(--focus-on-dark);  /* ljós fókus á dökkum fleti */
+}
+
+/* Merki, atriði og netfang í röð; brotna í línur á þröngum skjá */
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) var(--space-8);
+}
+
+/* Loppa, heiti og slagorð í síðufæti */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer-brand .icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.footer-brand__name {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+/* Atriðin fjögur í síðufæti */
+.footer-links {
+  flex: 1 1 20rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.footer-links__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+/* Tengiliðaupplýsingar: address er sjálfgefið skáletrað, því normal */
+.footer-contact {
+  flex-basis: 100%;
+  font-style: normal;
+}
+
+/* Netfangið er undirstrikað svo það þekkist sem tengill á dökkum fleti */
+.footer-contact a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Hover: þykkari undirstrikun, því tengillinn er þegar undirstrikaður */
+.footer-contact a:hover {
+  text-decoration-thickness: 2px;
+}
+
+
+
+/* ---------- 5. Ástand ----------------------------------- */
+
+/* Fylltur hnappur: dekkri við hover, enn dekkri við active */
+.button--filled:hover {
+  background: var(--primary-hover);
+}
+
+.button--filled:active {
+  background: var(--primary-active);
+}
+
+/* Útlínuhnappur og tenglar í haus fá ljósgrænan bakgrunn við hover */
+.button--outline:hover {
+  background: var(--surface);
+}
+
+.site-nav__link:not(.button--filled):hover {
+  background: var(--surface);
+}
+
+/* Hnappar eru tenglar eða summary: undirstrikun eingöngu á
+   textatenglum, ekki á hnöppum. */
+.button:hover {
+  text-decoration: none;
+}
+
+/* Samskiptahnappur: undirstrikaður texti við hover */
+.contact summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Óvalinn kostur lýsist við hover */
+.choice__option input:not(:checked):hover + label {
+  background: var(--surface);
+}
+
+/* Fókus á falda radio-reitnum birtist á merkimiðanum */
+.choice__option input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Dekkri útlína á reit við hover */
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--ink);
+}
+
+/* Óvirkir hnappar: daufari, með skýringu við hliðina */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+/* ---------- 6. Skjábreiddir ----------------------------- */
+
+/* 768–1.023 px: 32 px hliðarbil, tveir dálkar fyrir kort og reiti */
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-7);       /* 32 px */
+    --card-pad: var(--space-6);     /* 24 px */
+    --section-gap: 80px;            /* bls. 6: 80 px milli hluta */
+    --grid-gap: var(--space-6);     /* 24 px */
+  }
+
+  /* Tveir dálkar fyrir kort og reiti */
+  .card-grid,
+  .fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Leiðarkerfi hægra megin og rýmri tenglar */
+  .site-nav__list {
+    justify-content: flex-end;
+  }
+
+  .site-nav__link {
+    padding-inline: var(--space-4);
+  }
+
+  .site-nav__link.button--filled {
+    padding-inline: var(--space-6);
+  }
+
+  /* Inngangsmyndin verður ekki of breið í einum dálki */
+  .hero__media {
+    max-width: 40rem;
+  }
+}
+
+/* Frá 1.024 px: 48 px hliðarbil, inngangur í tveimur dálkum */
+@media (min-width: 1024px) {
+  :root {
+    --gutter: var(--space-8);       /* 48 px, verður 120 px við 1440 */
+    --card-pad: var(--space-7);     /* 32 px */
+    --section-gap: var(--space-10); /* 96 px */
+    --grid-gap: var(--space-7);     /* 32 px */
+
+    /* Stærra letur á breiðum skjá (bls. 5) */
+    --h1-size: 4rem;     --h1-line: 4.5rem;   /* 64/72 */
+    --h2-size: 2.5rem;   --h2-line: 3rem;     /* 40/48 */
+    --h3-size: 1.5rem;   --h3-line: 2rem;     /* 24/32 */
+    --body-size: 1.125rem; --body-line: 1.75rem; /* 18/28 */
+  }
+
+  /* Inngangur í tveimur dálkum: texti vinstra megin, mynd hægra megin */
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--grid-gap);
+    padding-top: var(--space-4);
+  }
+
+  /* Stærri texti á breiðum skjá */
+  .hero__lead {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+
+  .lead {
+    font-size: 1.375rem;   /* 22 px á breiðum skjá */
+    line-height: 2rem;
+  }
+
+  /* Myndin fyllir dálkinn sinn */
+  .hero__media {
+    max-width: none;
+  }
+}
